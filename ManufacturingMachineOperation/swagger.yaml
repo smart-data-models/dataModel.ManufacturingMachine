@@ -1,52 +1,145 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ManufacturingMachineOperation: 
-      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/model.yaml#/ManufacturingMachineOperation"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/swagger.yaml
 info:
-  description:  |
-    This entity contains a harmonised description of a generic machine operation. This entity is primarily associated with the industry segment and related IoT applications. Each MachineOperation instance will be related to a specific Machine instance.
   title: ManufacturingMachineOperation
-  version: "0.0.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ManufacturingMachineOperation
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/examples/example-normalized.jsonld"
+  description: This entity contains a harmonised description of a generic machine operation. This entity is primarily associated with the industry segment and related IoT applications. Each MachineOperation instance will be related to a specific Machine instance.
+  version: 0.0.2
+externalDocs:
+  description: ManufacturingMachineOperation data model
+  url: https://github.com/smart-data-models/dataModel.ManufacturingMachine/tree/master/ManufacturingMachineOperation
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getManufacturingMachineOperationEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ManufacturingMachineOperation
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ManufacturingMachineOperation'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MachineOperation:27577638-bd8a-4732-b418-fc8b949a0b0f
+                    type: ManufacturingMachineOperation
+                    source: https://source.example.com
+                    dataProvider: https://provider.example.com
+                    machine: urn:ngsi-ld:Machine:2033a7c7-d31b-48e7-91c2-014dc426c29e
+                    operationType:
+                    - process
+                    description: Printing of 1000 T-shirts
+                    result: ok
+                    plannedStartAt: '2016-08-22T10:18:16Z'
+                    plannedEndAt: '2016-08-28T10:18:16Z'
+                    status: finished
+                    operator: urn:ngsi-ld:Person:fd6f0070-47d7-11e8-a26c-0784612b9393
+                    startedAt: '2016-08-22T10:18:16Z'
+                    endedAt: '2016-08-28T10:18:16Z'
+                    commandSequence:
+                    - Select inks
+                    - Prepare print masks
+                    - Print shirts
+                    - Clean print heads and rollers
+                    operationOutput:
+                      Units Printed: 1000
+                      Faults: 0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ManufacturingMachine/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:MachineOperation:27577638-bd8a-4732-b418-fc8b949a0b0f
+                    type: ManufacturingMachineOperation
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    machine:
+                      type: Relationship
+                      object: urn:ngsi-ld:Machine:2033a7c7-d31b-48e7-91c2-014dc426c29e
+                    operationType:
+                      type: Property
+                      value:
+                      - process
+                    description:
+                      type: Property
+                      value: Printing of 1000 T-shirts
+                    result:
+                      type: Property
+                      value: ok
+                    plannedStartAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    plannedEndAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    status:
+                      type: Property
+                      value: finished
+                    operator:
+                      type: Relationship
+                      object: urn:ngsi-ld:Person:fd6f0070-47d7-11e8-a26c-0784612b9393
+                    startedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-22T10:18:16Z'
+                    endedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2016-08-28T10:18:16Z'
+                    commandSequence:
+                      type: Property
+                      value:
+                      - Select inks
+                      - Prepare print masks
+                      - Print shirts
+                      - Clean print heads and rollers
+                    operationOutput:
+                      type: Property
+                      value:
+                        Units Printed: 1000
+                        Faults: 0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ManufacturingMachine/master/context.jsonld
+components:
+  schemas:
+    ManufacturingMachineOperation:
+      $ref: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachineOperation/model.yaml#/ManufacturingMachineOperation
