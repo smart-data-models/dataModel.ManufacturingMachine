@@ -9,7 +9,7 @@ Description of a generic machine
 This data model comes from the original project GSMA IoT project, https://www.gsma.com/iot/iot-big-data/.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.ManufacturingMachine/blob/master/ManufacturingMachine/doc/spec.md)
 

@@ -1,52 +1,227 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ManufacturingMachine: 
-      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/model.yaml#/ManufacturingMachine"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/swagger.yaml
 info:
-  description:  |
-    Description of a generic machine
   title: ManufacturingMachine
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ManufacturingMachine
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/examples/example-normalized.jsonld"
+  description: Description of a generic machine
+  version: 0.0.1
+externalDocs:
+  description: ManufacturingMachine data model
+  url: https://github.com/smart-data-models/dataModel.ManufacturingMachine/tree/master/ManufacturingMachine
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getManufacturingMachineEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ManufacturingMachine
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ManufacturingMachine'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Machine:9166c528-9c98-4579-a5d3-8068aea5d6c0
+                    type: ManufacturingMachine
+                    assetIdentifier: ID12345
+                    batteryLevel: 0.7
+                    building: urn:ngsi-ld:Building:8683b757-649c-49e0-ac89-ad392c9a0d0c
+                    countryOfManufacture: UK
+                    current: 20
+                    dataProvider: https://provider.example.com
+                    description: Industrial machine to create plastic bottles
+                    factory: N9
+                    firmwareVersion: A.10
+                    firstUsedAt: '2017-05-04T10:18:16Z'
+                    hardwareVersion: '2.1'
+                    installationNotes:
+                      docUri: http://example.com/sample/machine-instructions.pdf
+                      value: Installed according to manufacturer instructions.
+                    installedAt: '2017-05-04T10:18:16Z'
+                    location:
+                      coordinates:
+                      - -104.99404
+                      - 39.75621
+                      type: Point
+                    machineModel: urn:ngsi-ld:MachineModel:00b42701-43e1-482d-aa7a-e2956cfd69c3
+                    manufacturedAt: '2017-05-04T10:18:16Z'
+                    online: true
+                    osVersion: 10A
+                    machineOwner:
+                    - urn:ngsi-ld:Person:a498182c-47c0-11e8-be4e-2c4d549a1ab2
+                    - urn:ngsi-ld:Organization:abb20712-47c0-11e8-8742-2c4d549a1ab2
+                    power: 4.4
+                    rotationalSpeed: 10
+                    serialNumber: X9923456789F
+                    softwareVersion: 8.5.C
+                    source: https://source.example.com
+                    status: SC1001
+                    subscriptionService:
+                    - urn:ngsi-ld:SubscriptionService:0d95b03c-47c1-11e8-99fd-2c4d549a1ab2
+                    - urn:ngsi-ld:SubscriptionService:1527d0fa-47c1-11e8-8fb1-2c4d549a1ab2
+                    supplierName: ACME NorthEast Inc.
+                    supportedProtocol:
+                    - HTTP
+                    - HTTPS
+                    - FTP
+                    voltage: 220
+                    '@context':
+                    - https://raw.githubusercontent.com/GSMADeveloper/NGSI-LD-Entities/master/examples/Machine-context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:Machine:9166c528-9c98-4579-a5d3-8068aea5d6c0
+                    type: ManufacturingMachine
+                    source:
+                      type: Property
+                      value: https://source.example.com
+                    dataProvider:
+                      type: Property
+                      value: https://provider.example.com
+                    machineModel:
+                      type: Relationship
+                      object: urn:ngsi-ld:MachineModel:00b42701-43e1-482d-aa7a-e2956cfd69c3
+                    serialNumber:
+                      type: Property
+                      value: X9923456789F
+                    assetIdentifier:
+                      type: Property
+                      value: ID12345
+                    supplierName:
+                      type: Property
+                      value: ACME NorthEast Inc.
+                    countryOfManufacture:
+                      type: Property
+                      value: UK
+                    factory:
+                      type: Property
+                      value: N9
+                    firstUsedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T10:18:16Z'
+                    installedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T10:18:16Z'
+                    manufacturedAt:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2017-05-04T10:18:16Z'
+                    description:
+                      type: Property
+                      value: Industrial machine to create plastic bottles
+                    owner:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:Person:a498182c-47c0-11e8-be4e-2c4d549a1ab2
+                      - urn:ngsi-ld:Organization:abb20712-47c0-11e8-8742-2c4d549a1ab2
+                    hardwareVersion:
+                      type: Property
+                      value: '2.1'
+                    firmwareVersion:
+                      type: Property
+                      value: A.10
+                    softwareVersion:
+                      type: Property
+                      value: 8.5.C
+                    osVersion:
+                      type: Property
+                      value: 10A
+                    supportedProtocol:
+                      type: Property
+                      value:
+                      - HTTP
+                      - HTTPS
+                      - FTP
+                      observedAt: '2017-05-04T12:30:00Z'
+                    building:
+                      type: Relationship
+                      object: urn:ngsi-ld:Building:8683b757-649c-49e0-ac89-ad392c9a0d0c
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -104.99404
+                        - 39.75621
+                    subscriptionService:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:SubscriptionService:0d95b03c-47c1-11e8-99fd-2c4d549a1ab2
+                      - urn:ngsi-ld:SubscriptionService:1527d0fa-47c1-11e8-8fb1-2c4d549a1ab2
+                    online:
+                      type: Property
+                      value: true
+                      observedAt: '2017-05-04T12:30:00Z'
+                    status:
+                      type: Property
+                      value: SC1001
+                      observedAt: '2017-05-04T12:30:00Z'
+                    batteryLevel:
+                      type: Property
+                      value: 0.7
+                      observedAt: '2017-05-04T12:30:00Z'
+                    installationNotes:
+                      type: Property
+                      value:
+                        value: Installed according to manufacturer instructions.
+                        docUri: http://example.com/sample/machine-instructions.pdf
+                    voltage:
+                      type: Property
+                      value: 220
+                      unitCode: VLT
+                      observedAt: '2016-08-08T10:18:16Z'
+                    current:
+                      type: Property
+                      value: 20
+                      unitCode: AMP
+                      observedAt: '2016-08-08T10:18:16Z'
+                    power:
+                      type: Property
+                      value: 4.4
+                      unitCode: KWT
+                      observedAt: '2016-08-08T10:18:16Z'
+                    rotationalSpeed:
+                      type: Property
+                      value: 10
+                      unitCode: RPM
+                      observedAt: '2016-08-08T10:18:16Z'
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.ManufacturingMachine/master/context.jsonld
+components:
+  schemas:
+    ManufacturingMachine:
+      $ref: https://smart-data-models.github.io/dataModel.ManufacturingMachine/ManufacturingMachine/model.yaml#/ManufacturingMachine
